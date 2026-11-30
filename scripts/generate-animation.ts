@@ -29,12 +29,12 @@ const out = (...segs: Seg[]): Line => ({ kind: "out", segs });
 
 const lines: Line[] = [
   cmd("whoami"),
-  out(s("Trias", "h"), s(" · aspiring SOC Analyst · CS @ BINUS University")),
+  out(s("Trias", "h"), s(", aspiring SOC analyst, CS student at BINUS University")),
   cmd("cat focus.txt"),
-  out(s("[SIEM] ", "g"), s("Wazuh, Splunk   "), s("[Backend] ", "b"), s("Kotlin/Ktor   "), s("[Automation] ", "y"), s("n8n")),
+  out(s("siem ", "g"), s("Wazuh, Splunk    "), s("backend ", "b"), s("Kotlin, Ktor    "), s("automation ", "y"), s("n8n")),
   cmd("tail -f /var/ossec/logs/alerts/alerts.log"),
-  out(s("rule 5710 ", "y"), s("sshd: login attempt with non-existent user   "), s("lvl 5", "y")),
-  out(s("evt  4625 ", "r"), s("multiple failed logons detected → alert fired  "), s("lvl 10", "r")),
+  out(s("rule 5710 ", "y"), s("sshd: login attempt with non-existent user     "), s("lvl 5", "y")),
+  out(s("evt  4625 ", "r"), s("multiple failed logons, alert fired            "), s("lvl 10", "r")),
   out(s("rule 550  ", "b"), s("FIM: integrity checksum changed /etc/passwd    "), s("lvl 7", "b")),
   out(s("✔ ", "g"), s("triaged, mapped to MITRE ATT&CK T1110 (Brute Force)")),
 ];
@@ -114,14 +114,14 @@ text{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,mo
 .g{fill:#3fb950}.b{fill:#58a6ff}.y{fill:#d29922}.r{fill:#f85149}
 ${css.join("\n")}
 </style>
-<rect width="${WIDTH}" height="${HEIGHT}" rx="10" fill="#0d1117" stroke="#30363d"/>
+<rect width="${WIDTH}" height="${HEIGHT}" rx="10" fill="#0d1117"/>
 <path d="M0 10a10 10 0 0 1 10-10h${WIDTH - 20}a10 10 0 0 1 10 10v22H0z" fill="#161b22"/>
-<circle cx="20" cy="16" r="6" fill="#ff5f56"/><circle cx="40" cy="16" r="6" fill="#ffbd2e"/><circle cx="60" cy="16" r="6" fill="#27c93f"/>
-<text x="${WIDTH / 2}" y="21" text-anchor="middle" class="o" style="font-size:12px">trias@soc-lab — wazuh alerts</text>
+<text x="${PAD_X}" y="21" class="o" style="font-size:12px">soc-lab: wazuh alerts</text>
 ${texts.join("\n")}
 ${covers.join("\n")}
 <g class="show"><text x="${PAD_X}" y="${lastY}" xml:space="preserve"><tspan class="p">${esc(PROMPT.text)}</tspan></text>
 <rect class="blink" x="${cursorX}" y="${lastY - 13}" width="8" height="16" fill="#e6edf3"/></g>
+<rect x="0.5" y="0.5" width="${WIDTH - 1}" height="${HEIGHT - 1}" rx="10" fill="none" stroke="#30363d"/>
 </svg>
 `;
 
